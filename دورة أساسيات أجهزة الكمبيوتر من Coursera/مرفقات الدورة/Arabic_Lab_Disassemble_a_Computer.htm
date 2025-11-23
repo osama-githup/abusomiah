@@ -1,0 +1,2127 @@
+<!DOCTYPE html><html><head>
+<style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 1rem;
+      }
+      ol,
+      ul {
+        margin-bottom: 0in;
+      }
+      table {
+        margin-top: 1rem;
+        border: 1px solid gray;
+        width: 7in;
+        border-collapse: collapse;
+      }
+
+      table > thead > tr > .openTableTextBox__table-header-data {
+        text-align: center;
+        margin-top: 6pt;
+        margin-right: 0in;
+        margin-bottom: 6pt;
+        margin-left: 0in;
+        text-align: center;
+        line-height: 115%;
+        page-break-after: avoid;
+        font-size: 10pt;
+        font-family: "Arial", sans-serif;
+        font-weight: bold;
+        background: #dbe5f1;
+        padding: 0.5rem;
+      }
+      .openTableTextBox__answerText
+        table
+        > thead
+        > tr
+        > .openTableTextBox__table-header-data {
+        background: #f2dbdb !important;
+      }
+      .openTextBox__textArea-container {
+        margin-top: 6pt;
+        margin-right: 0in;
+        margin-bottom: 6pt;
+        font-size: 10pt;
+        font-family: "Arial", sans-serif;
+        width: 50%;
+      }
+      .openTableTextBox__fieldset {
+        padding: 5px;
+      }
+      td {
+        margin-top: 3pt;
+        margin-right: 0in;
+        margin-bottom: 3pt;
+        margin-left: 0in;
+        font-size: 10pt;
+        font-family: "Arial", sans-serif;
+        width: 98.85pt;
+        border: solid windowtext 1pt;
+        border-top: none;
+        padding: 0.7pt 5.75pt 0.7pt 5.75pt;
+      }
+      textarea {
+        width: 100%;
+      }
+      .answergray {
+        padding: 0.2rem;
+      }
+
+      .openTableTextBox__widget {
+        margin-top: 6pt;
+        margin-right: 0in;
+        margin-bottom: 6pt;
+        margin-left: 0.25in;
+      }
+
+      .show-answer,
+      .hide-answer {
+        padding: 0.5rem 1rem;
+        background-color: #3d692b;
+        color: #fff;
+        border: 0px;
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .openTextBoxController__button-container {
+        display: flex;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .openTextBoxController__button-container .btn-text {
+        margin: 10px;
+      }
+
+      .btn-text {
+        border: 0px;
+        padding: 0.5rem 1rem;
+        background-color: #3d692b;
+        color: #fff;
+        border-radius: 0;
+        cursor: pointer;
+      }
+
+      .u-display-none {
+        display: none;
+      }
+      .openTextBox__postText, openTableTextBox__postText {
+        margin-top: 0.5rem;
+      }
+      .edit-comment {
+        display: none;
+      }
+      .js-heading-inner {
+        display: none;
+      }
+      .block__title-inner,
+      .article__title-inner {
+        display: block;
+        font-size: 1.5em;
+        margin-block-start: 0.83em;
+        margin-block-end: 0.83em;
+        margin-inline-start: 0px;
+        margin-inline-end: 0px;
+        font-weight: bold;
+      }
+      h2{
+        font-size: 1.25em;
+      }
+      h3{
+        font-size: 1.125em;
+      }
+      .table
+        > .table-inner
+        > .table-wrapper
+        > .table-widget
+        > table
+        > tbody
+        > tr
+        > th {
+        border: solid windowtext 1pt;
+      }
+      table tbody tr th, table thead tr th{
+        border: solid windowtext 1pt;
+        background-color: #d6d8dc;
+      }
+      .openTableTextBox__answerText
+        table
+        > thead
+        > tr
+        > .openTableTextBox__table-header-data {
+        background: #f2dbdb !important;
+      }
+      .command-output > .table-inner > .table-wrapper > .table-widget > table,
+      .command-output
+        > .table-inner
+        > .table-wrapper
+        > .table-widget
+        > table
+        > tbody
+        > tr
+        > td,
+      .command-output
+        > .table-inner
+        > .table-wrapper
+        > .table-widget
+        > table
+        > tbody
+        > tr
+        > th {
+        border: none !important;
+        text-align: right !important;
+      }
+      .simple-table > .table-inner > .table-wrapper{
+        margin-left: 1.5rem;
+      }
+      .openTextBox__widget {
+        margin-left: 1.5rem;
+      }
+      img {
+        width: 30%;
+        height: auto;
+        margin-top: 1rem;
+        margin-left: 3rem;
+      }
+      .answergray {
+        background-color: #ccc;
+      }
+      .openTableTextBox__widget > .answergray {
+        background-color: #fff !important;
+      }
+      li > ul,ol > li{
+        margin-left: 0px !important;
+      }
+      img {
+        width: 30%;
+        height: auto;
+        margin-top: 1rem;
+        margin-left: 3rem;
+      }
+      
+      .component__title{
+        font-family: inherit;
+        font-size: 1.65em;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      .component__body {
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+
+      .accessibility-completion-indicator{
+        display: none;
+      }
+
+      .check__hidden {
+        display: none;
+      }
+
+      .check__button {
+        border: none;
+        border-radius: 6px !important;
+        background-color: #6abf4b;
+        color: #fff;
+        min-width: 100px;
+        margin: 0.625rem 0;
+        padding: 0.7rem;
+      }
+
+      .check__widget .check__solution .DevConfigGray {
+        background-color: rgb(214,216,220);
+        font-weight: bold;
+      }
+
+      .check-inner .check__widget .check__solution .DevConfigs {
+        margin: 0px;
+        line-height: 115%;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      .check__solution  {
+        line-height: 1.5;
+      }
+      .mcq__inner .mcq__widget .mcq__widget-inner {
+        margin-block: 1rem;
+      }
+      .mcq__inner .mcq__widget .mcq__item {
+        display: flex;
+        gap: 0.2rem;
+      }
+      .mcq__inner .mcq__widget .mcq__item .mcq__item-label .mcq__item-text .screenReader-position-text{
+        display: none;
+      }
+      .opentabletextbox-inner .opentabletextBox__widget .openTableTextBox__answerText.answergray {
+        background-color: transparent;
+      }
+      .openTextBox__inner .openTextBox__widget .answergray.is-graphic-in-openTextBox{
+        background-color: transparent;
+      }
+      .openTextBox__inner .openTextBox__widget .answergray.is-graphic-in-openTextBox img{
+        margin-block: 1rem;
+        margin-left: initial;
+      }
+      .component__content .component__body-inner .pageTracer-h4-title-hide {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        font-size: 0px;
+        color: rgb(var(--neutral-2));
+        font-weight: normal;
+      }
+      .table-inner .table__widget table tr.TableHeading th, .table-inner .table__widget table tr.TableHeading td, .table-inner .table__widget table tr td.TableHeading, .opentabletextbox-table thead tr.TableHeading th, .opentabletextbox-table tbody tr.TableHeading td, .opentabletextbox-table tbody tr td.TableHeading {
+        background-color: #d6d8dc;
+        text-align: center;
+        font-weight: bold;
+      }
+      .component__content .component__body-inner .CMD, .component__content .component__body-inner .CMDOutput, .component__content .component__body-inner .CMDOutput__table{
+        margin-top: 4px;
+        margin-inline-end: 0px;
+        margin-bottom: 4px;
+        margin-inline-start: 30px;
+        font-family: "Courier New", Courier, monospace;
+      }
+      [dir="rtl"] .component__content .component__body-inner .CMDOutput__table span {
+        direction: ltr;
+        display: inline-block;
+      }
+      .openTextBox__inner .openTextBox__widget .CMD, .openTextBox__inner .openTextBox__widget .CMDOutput{
+        margin-top: 4px;
+        margin-inline-end: 0px;
+        margin-bottom: 4px;
+        font-family: "Courier New", Courier, monospace;
+      }
+      .openTextBox__inner .openTextBox__widget .DnTbold, .openTextBox__inner .openTextBox__widget .BodyTextL25Bold, .component__content .component__body-inner .BodyTextL25Bold, .component__content .component__body-inner .DnTbold, .table-inner .table__widget table tr .DnTbold {
+        font-weight: bold;
+      }
+      .component__content .component__body-inner .SubStepNum {
+        text-indent: -25.5px;
+        margin-inline-start: 50px;
+      }
+      .component__content .component__body-inner .BodyTextL50 {
+        margin-inline-start: 30px;
+      }
+      .component__content .component__body-inner .Bulletlevel1 {
+        text-indent: -19px;
+        margin-inline-start: 48px;
+      }
+      .component__content .component__body-inner .Bulletlevel2 {
+          text-indent: -19px;
+          margin-inline-start: 72px;
+      }
+      .openTextBox__inner .openTextBox__widget .ReflectionQ, .component__content .component__body-inner .SubStepAlpha {
+          text-indent: -25.5px;
+          margin-inline-start: 30px;
+      }
+    </style>
+
+</head><body><!---->
+            <div class="article 62c749ed99b89900e9aa22a1 background-color-white remove-padding-top is-complete ">
+                <div class="article__inner">
+                <div class=" no-adaptive-scroll">
+                    <!--?lit$3206632518$-->
+                        <div class=""> 
+                            <base-view type="article" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="article__header-wrapper background-color-white remove-padding-top ">
+        <div class="article__header ">
+              <div class="article__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                            <div class="block__container " style="">
+                                <!--?lit$3206632518$--><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b1" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b1" class="633ad13812b7ea0837bb22b1 block background-color-white  remove-padding-bottom remove-padding-top is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b1" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white  remove-padding-bottom remove-padding-top ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$--> <div class=" block__title ">
+                      <!--?lit$3206632518$--><heading-view aria-hidden="true" id="633ad13812b7ea0837bb22b1-heading-view" headingtitle="مختبر - تفكيك جهاز كمبيوتر" modelid="633ad13812b7ea0837bb22b1" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="js-heading is-complete">
+        <div class="js-heading-inner" role="heading" id="block-heading" aria-level="1">
+        <span class="aria-label"> <!--?lit$3206632518$-->مكتمل &nbsp;<!--?lit$3206632518$-->مختبر - تفكيك جهاز كمبيوتر</span>
+        </div>
+      </div>
+    </heading-view>
+                        <div tabindex="0" role="heading" class="block__title-inner " aria-level="">
+                        <span class="accessibility-completion-indicator"><!--?lit$3206632518$-->مكتمل </span>
+                        <!--?lit$3206632518$-->مختبر - تفكيك جهاز كمبيوتر</div>
+                      </div>
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><text-view modelid="62bdd2967577ae00e364c221" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="text-inner component__inner">
+            <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c221" class="component text 62bdd2967577ae00e364c221  is-full is-complete  ">
+                    <base-view type="component" lowercase_component="text" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header text__header">
+              <div class="component__header-inner text__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$--> <div class="component__content">
+                      <div tabindex="0" class="component__body text__body">
+                        <div class="component__body-inner text__body-inner"><!--?lit$3206632518$--><h3>مقدمة</h3><p>في هذا المختبر، ستقوم بتفكيك كمبيوتر سطح المكتب باستخدام إجراءات المختبر الآمنة والأدوات المناسبة. توخَّ الحذر الشديد واتبع جميع إجراءات السلامة. تعرف على الأدوات التي ستستخدمها في هذا المختبر. </p><p>الهدف من هذا المختبر هو فصل المكونات وممارسة استخدام الأدوات بشكل صحيح. يمكن استخدام المكونات المنفصلة في مختبر لاحق للتجميع.</p><p>لا يتضمن هذا التمرين المعملي إزالة اللوحة الأم ووحدة المعالجة المركزية وجهاز التبريد من الكمبيوتر بسبب تكلفة استبدال هذه العناصر. إذا أمكن ، اسمح للمتعلمين بإزالة هذه المكونات من أجهزة الكمبيوتر الاحتياطية أو المكسورة التي يتم الاحتفاظ بها في الفصل الدراسي لتحديد الجزء والعرض التوضيحي.</p><p><strong>الجزء 1: التحضير</strong></p><p><strong>الجزء 2: إزالة الأجزاء<!--<strong--></strong></p><h3><strong>الأدوات الموصى بها</strong></h3><table cellspacing="0" class="Table" style="border-collapse:collapse; border:none; font-family:&quot;Times New Roman&quot;; margin-left:12px; text-decoration-color:initial; text-decoration-style:initial; text-decoration-thickness:initial" summary="A table of recommended tools."><thead><tr><td style="border-bottom:1px solid black;border-left:1px solid black;border-right:1px solid black;border-top:1px solid black;vertical-align:top;width:300px"><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">نظارات السلامة</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">حزام المعصم المضاد للكهرباء الساكنة</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">حصيرة مضادة للكهرباء الساكنة</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مفكات رأس مسطحة</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مفكات رأس فيليبس</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مفكات توركس</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مفك سداسي</span></span></p></td><td style="border-bottom:1px solid black; border-left:1px solid black; border-right:1px solid black; border-top:1px solid black; vertical-align:top; width:378px"><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مسترد الأجزاء</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">مركب حراري</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">علبة هواء مضغوط</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">روابط الكابلات</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">منظم الأجزاء</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">حاويات لتخزين أجزاء الكمبيوتر</span></span></p><p><span style="font-size:10pt; margin-left:10px"><span style="font-family:Arial,sans-serif">أكياس مضادة للكهرباء الساكنة للأجزاء الإلكترونية</span></span></p></td></tr></thead></table></div>
+                      </div>
+                    </div>
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+            </div>
+        </div>
+
+        <!-- div><div class="component__inner"></div></div -->
+        </text-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b2" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b2" class="633ad13812b7ea0837bb22b2 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b2" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><text-view modelid="62bdd2967577ae00e364c222" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="text-inner component__inner">
+            <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c222" class="component text 62bdd2967577ae00e364c222  is-full is-complete  ">
+                    <base-view type="component" lowercase_component="text" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header text__header">
+              <div class="component__header-inner text__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$--> <div class="component__content">
+                      <div tabindex="0" class="component__body text__body">
+                        <div class="component__body-inner text__body-inner"><!--?lit$3206632518$--><h3>تعليمات</h3><h3>الجزء 1: التحضير</h3><p><strong>الخطوة 1: إيقاف تشغيل الكمبيوتر وإزالة العناصر الطرفية.</strong></p><ol type="a"><li><p>قم بإيقاف تشغيل الطاقة عن الكمبيوتر وافصل كبل الطاقة عن الحائط ومزود الطاقة.</p></li><li><p>قم بإزالة جميع العناصر الطرفية الخارجية، مثل كبلات Ethernet والشاشات ولوحات المفاتيح.</p></li></ol><p><strong>الخطوة 2: فتح علبة الكمبيوتر.</strong></p><p>بشكل عام، يتم تثبيت علب الكمبيوتر في مكانها باستخدام واحدة أو مجموعة من هذه الطرق الثلاث أدناه:</p><p><strong>بدون براغي</strong></p><p>يتم تجميع هذه العلب معا باستخدام مشابك معدنية أو بلاستيكية. لفتح العلبة، يتم تحرير المشابك بالضغط على الأزرار أو المفاتيح لإزالة اللوحة الجانبية.</p><p><strong>البراغي</strong></p><p>ابحث عن جميع البراغي التي تثبت الألواح الجانبية في الجزء الخلفي للكمبيوتر. توجد هذه البراغي على حافة العلبة. استخدم الحجم والنوع المناسبين لمفك البراغي لإزالة براغي اللوحة الجانبية. لا تقم بإزالة البراغي التي تثبت مصدر الطاقة في العلبة. ضع كل البراغي في مكان واحد ، مثل حجرة في منظم الأجزاء أو كوب صغير. قم بتسمية الحجرة أو الكوب بقطعة من الشريط اللاصق الذي كتبت&nbsp;عليه<strong> مسامير اللوحة الجانبية</strong>. قم بإزالة الألواح الجانبية من العلبة.</p><p><strong>مسامير الإبهام</strong></p><p>تأتي هذه العلب مع مسامير يمكن شدها أو فكها بأصابعك. قم بفك مسامير الإبهام لإزالة اللوحة الجانبية. توجد مسامير الإبهام على حافة علبة الكمبيوتر.</p><p>إذا كانت لديك كاميرا أو هاتف ذكي، فالتقط صورة للجزء الداخلي من علبة الكمبيوتر لاستخدامها كمرجع عند إعادة تجميع الكمبيوتر.</p></div>
+                      </div>
+                    </div>
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+            </div>
+        </div>
+
+        <!-- div><div class="component__inner"></div></div -->
+        </text-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b3" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b3" class="633ad13812b7ea0837bb22b3 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b3" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c223" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c223" class="component opentextbox 62bdd2967577ae00e364c223  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c223" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->ما نوع مفك البراغي الذي استخدمته لإزالة البراغي؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->مفك البراغي Phillips ومفكات البراغي السداسية هي أكثر مفكات البراغي استخداما لإزالة ألواح العلبة.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b4" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b4" class="633ad13812b7ea0837bb22b4 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b4" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c224" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c224" class="component opentextbox 62bdd2967577ae00e364c224  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c224" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->كم عدد البراغي التي ثبتت الألواح الجانبية؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. عادة ما يكون هناك برغيان لكل لوحة على هيكل متوسط البرج.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b5" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b5" class="633ad13812b7ea0837bb22b5 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b5" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><text-view modelid="62bdd2967577ae00e364c225" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="text-inner component__inner">
+            <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c225" class="component text 62bdd2967577ae00e364c225  is-full is-complete  ">
+                    <base-view type="component" lowercase_component="text" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header text__header">
+              <div class="component__header-inner text__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$--> <div class="component__content">
+                      <div tabindex="0" class="component__body text__body">
+                        <div class="component__body-inner text__body-inner"><!--?lit$3206632518$--><p><strong>الخطوة 3: حزام المعصم الاستاتيكي.</strong></p><p>ارتدِ حزام المعصم الاستاتيكي. قم بتوصيل أحد طرفي الموصل بحزام المعصم. قم بتثبيت الطرف الآخر من الموصل بجزء معدني غير مصبوغ من العلبة.</p><p>إذا كان لديك حصيرة مضادة للكهرباء الساكنة، فضعها على سطح العمل وضع علبة الكمبيوتر فوقها. قم بتأريض الحصيرة المضادة للكهرباء الساكنة على جزء معدني غير مصبوغ من العلبة.</p><h3>الجزء 2: إزالة الأجزاء </h3><p>في هذا الجزء ستقوم بإزالة محركات الأقراص الداخلية وكابلات البيانات وبطاقات المحول ووحدات الذاكرة ومزود الطاقة.</p><p><b>ملاحظة:</b>  لا تستخدم بعض الشركات المصنعة مسامير لربط المكونات داخل علبة الكمبيوتر.  </p><p></p><p><strong>  </strong> قد يستخدم البعض مشابك بلاستيكية أو معدنية تربط المكونات بهيكل الكمبيوتر. عند الشك، قم بإجراء بحث على الويب عن الشركة المصنعة لعلبة الكمبيوتر أو نظام الكمبيوتر.</p><p><strong>ملاحظة</strong>: احرص على إزالة البراغي التي تثبت المكونات في مكانها فقط، وليس البراغي التي تثبت المكونات معًا.</p></div>
+                      </div>
+                    </div>
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+            </div>
+        </div>
+
+        <!-- div><div class="component__inner"></div></div -->
+        </text-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b6" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b6" class="633ad13812b7ea0837bb22b6 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b6" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c226" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c226" class="component opentextbox 62bdd2967577ae00e364c226  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c226" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p><strong>الخطوة 1: قم بإزالة محرك الأقراص الثابتة.</strong></p><ol type="a"><li><p>حدد موقع محرك الأقراص الثابتة. افصل كبلات الطاقة والبيانات بعناية من الجزء الخلفي من محرك الأقراص الثابتة.</p></li></ol>ما نوع كابل البيانات الذي قمت بفصله؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. SATA هو مثال على كبلات البيانات.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b7" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b7" class="633ad13812b7ea0837bb22b7 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b7" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c227" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c227" class="component opentextbox 62bdd2967577ae00e364c227  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c227" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><ol type="a" start="2"><li><p>حدد موقع جميع البراغي التي تثبت محرك الأقراص الثابتة في مكانها. استخدم الحجم والنوع المناسبين لمفك البراغي لإزالة مسامير محرك الأقراص الثابتة. ضع كل البراغي في مكان واحد وقم بتسميتها.</p></li></ol>ما نوع البراغي التي تثبت القرص الصلب في العلبة؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. عادة ، تقوم براغي فيليبس بتثبيت محركات الأقراص الثابتة في مكانها.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b8" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b8" class="633ad13812b7ea0837bb22b8 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b8" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c228" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c228" class="component opentextbox 62bdd2967577ae00e364c228  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c228" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->كم عدد البراغي التي ثبتت القرص الصلب في العلبة؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. تسمح معظم الصناديق بما يصل إلى أربعة براغي لكل محرك أقراص ثابتة.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b9" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b9" class="633ad13812b7ea0837bb22b9 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b9" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c229" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c229" class="component opentextbox 62bdd2967577ae00e364c229  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c229" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->هل محرك الأقراص الثابتة متصل بكتيفة تركيب؟ إذا كان الأمر كذلك ، فما نوع البراغي التي تثبت محرك الأقراص الثابتة بكتيفة التثبيت؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. تستخدم معظم الشركات المصنعة لمحركات الأقراص الثابتة برغيا متقاطعا مستويا.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--> <div class="openTextBox__postText"> <!--?lit$3206632518$--><p><strong>تنبيه</strong>: لا تقم بإزالة البراغي التي تثبت أجزاء محرك الأقراص الثابتة معًا.</p> </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b10" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b10" class="633ad13812b7ea0837bb22b10 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b10" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c230" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c230" class="component opentextbox 62bdd2967577ae00e364c230  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c230" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><ol type="a" start="3"><li><p></p><p>قم بإزالة القرص الصلب برفق من العلبة. ابحث عن مخطط مرجعي للجسر على محرك الأقراص الثابتة. في حالة وجود جسر مثبت على محرك الأقراص الثابتة، استخدم المخطط المرجعي للجسر لمعرفة ما إذا كان محرك الأقراص الثابتة معينا لمحرك أقراص رئيسي أو تابع أو محدد كبل (CS). ضع القرص الصلب في كيس مضاد للكهرباء الساكنة.</p></li></ol><p></p>ما هو إعداد الجمبر للقرص الصلب؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->رئيسي أو تابع أو تحديد الكبل (CS)
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b11" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b11" class="633ad13812b7ea0837bb22b11 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b11" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c231" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c231" class="component opentextbox 62bdd2967577ae00e364c231  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c231" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p><strong>الخطوة 2: إزالة محرك الأقراص الضوئية.</strong></p><ol><li type="a">حدد موقع محرك الأقراص الضوئية (DVD،Blu-ray، إلخ). افصل كبلات الطاقة والبيانات بعناية عن محرك الأقراص الضوئية. قم بإزالة كبل الصوت من محرك الأقراص الضوئية إذا كان هناك واحد متصل.<p></p></li></ol>ما نوع كابل البيانات الذي قمت بفصله؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. على سبيل المثال ، يقوم كبل SATA بتوصيل محرك الأقراص الضوئية باللوحة الأم.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b012" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b012" class="633ad13812b7ea0837bb22b012 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b012" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c232" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c232" class="component opentextbox 62bdd2967577ae00e364c232  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c232" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->هل يوجد وصلة مرور على محرك الأقراص الضوئية؟ ما هو إعداد وصلة المرور؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->محرك الأقراص الرئيسي أو التابع أو محرك تحديد الكابل (CS).
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b13" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b13" class="633ad13812b7ea0837bb22b13 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b13" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c233" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c233" class="component opentextbox 62bdd2967577ae00e364c233  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c233" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><ol type="a" start="2"><li><p></p><p> حدد موقع جميع البراغي التي تثبت محرك الأقراص الضوئية في العلبة وقم بإزالتها. ضع كل البراغي في مكان واحد وقم بتسميتها. ضع محرك الأقراص الضوئية في كيس مضاد للكهرباء الإستاتيكية.</p></li></ol><p></p>كم عدد البراغي التي ثبتت محرك الأقراص الضوئية في العلبة؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. عادة ما يكون هناك أربعة براغي.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b14" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b14" class="633ad13812b7ea0837bb22b14 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b14" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c234" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c234" class="component opentextbox 62bdd2967577ae00e364c234  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c234" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p><strong>الخطوة 3: قم بإزالة مصدر الطاقة.</strong></p><ol type="a"><li><p> حدد موقع مصدر الطاقة. ابحث عن توصيلات الطاقة باللوحة الأم.</p></li><li><p>قم بإزالة توصيلات الطاقة برفق من اللوحة الأم.</p></li></ol>كم عدد السنون الموجودة في موصل اللوحة الأم؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b15" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b15" class="633ad13812b7ea0837bb22b15 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b15" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c235" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c235" class="component opentextbox 62bdd2967577ae00e364c235  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c235" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><ol type="a" start="3"><li><p>افصل كبلات الطاقة عن أي مراوح علبة.</p></li><li><p>افصل كبل الطاقة عن بطاقة الفيديو إذا تطلب الأمر ذلك.</p></li><li><p>افصل أي كبلات أخرى لإمداد الطاقة من مكان توصيلها.</p></li></ol><p>إذا كانت هناك كبلات إضافية تم فصلها، فإلى ماذا تم توصيلها؟</p></div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b16" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b16" class="633ad13812b7ea0837bb22b16 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b16" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c236" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c236" class="component opentextbox 62bdd2967577ae00e364c236  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c236" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p></p><ol type="a" start="6"><li><p>حدد موقع جميع البراغي التي تثبت مصدر الطاقة للعلبة وقم بإزالتها. ضع كل البراغي في مكان واحد وقم بتسميتها.</p>كم عدد البراغي التي تثبت مصدر الطاقة للعلبة؟</li></ol></div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--> <div class="openTextBox__postText"> <!--?lit$3206632518$--><ol type="a" start="7"><li><p>قم بإزالة مصدر الطاقة بعناية من العلبة. ضع مصدر الطاقة مع مكونات الكمبيوتر الأخرى.</p></li></ol> </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b17" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b17" class="633ad13812b7ea0837bb22b17 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b17" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentabletextbox-view modelid="62bdd2967577ae00e364c237" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+      <div class="component">
+        <div class="opentabletextbox-inner component__inner">
+          <div data-socialgoodpulse-id="62bdd2967577ae00e364c237" class="component opentabletextbox 62bdd2967577ae00e364c237  is-undefined is-complete  ">
+            <div class="component__header-container">
+              <div data-socialgoodpulse-id="62bdd2967577ae00e364c237" class="opentabletextbox ">
+                <base-view type="component" lowercase_component="openTableTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTableTextBox__header">
+              <div class="component__header-inner openTableTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$--> <div class="component__content">
+                      <div tabindex="0" class="component__body openTableTextBox__body">
+                        <div class="component__body-inner openTableTextBox__body-inner"><!--?lit$3206632518$--><p><strong>الخطوة 4: إزالة بطاقات المحول.</strong></p><ol type="a"><li><p>حدد موقع أي بطاقات محول مثبتة في الكمبيوتر، مثل بطاقة فيديو أو NIC أو بطاقة صوت.</p></li><li><p>حدد موقع المسمار الذي يثبت بطاقة المحول في العلبة وقم بإزالته. ضع مسامير بطاقة المحول في مكان واحد وقم بتسميتها.</p></li><li><p>قم بإزالة بطاقة المحول بعناية من الفتحة. تأكد من تثبيت بطاقة المحول من كتيفة التثبيت أو من الحواف. ضع بطاقة المحول في كيس مضاد للكهرباء الساكنة. كرر هذه العملية لجميع بطاقات المحول.</p></li></ol><p><strong>ملاحظة</strong>: كن حذرا جدا عند إزالة محولات الفيديو. غالبا ما توجد علامة تبويب قفل على الفتحة يجب تحريرها قبل إزالة البطاقة.</p><ol type="a" start="4"><li><p>ضع قائمة ببطاقات المحول وأنواع الفتحات أدناه.</p></li></ol></div>
+                      </div>
+                    </div>
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+              </div>
+            </div>
+            <div class="component__widget opentabletextBox__widget question-container ">
+              <div class="openTableTextBox__preText">
+                <!--?lit$3206632518$-->
+              </div>
+              <div class="opentabletextbox-container openTableTextBox__table-container">
+                <table class="opentabletextbox-table" tabindex="0">
+                  <!--?lit$3206632518$-->
+                        <thead class="openTableTextBox__table-header">
+                          <tr>
+                            <!--?lit$3206632518$--><!----><th tabindex="0" scope="col"><!--?lit$3206632518$-->بطاقة محول</th><!----><!----><th tabindex="0" scope="col"><!--?lit$3206632518$-->نوع الفتحة</th><!---->
+                          </tr>
+                        </thead>
+                  <tbody>
+                    <!--?lit$3206632518$--><!---->
+                        <tr class="openTableTextBox__table-row ">
+                          <!--?lit$3206632518$--><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!----><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!---->
+                        </tr>
+                      <!----><!---->
+                        <tr class="openTableTextBox__table-row ">
+                          <!--?lit$3206632518$--><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!----><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!---->
+                        </tr>
+                      <!----><!---->
+                        <tr class="openTableTextBox__table-row ">
+                          <!--?lit$3206632518$--><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!----><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!---->
+                        </tr>
+                      <!----><!---->
+                        <tr class="openTableTextBox__table-row ">
+                          <!--?lit$3206632518$--><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!----><!---->
+                              <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                <div class="openTableTextBox__textArea-container">
+                                  <!--?lit$3206632518$-->
+                                        <div class="openTableTextBox__textArea-container">
+                                          <fieldset class="openTableTextBox__fieldset">
+                                            <legend class="openTableTextBox__legend">
+                                              <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                                            </legend>
+                                            <textarea class="openTableTextBox__textArea" rows="3" name="answerArea" tabindex="0" placeholder="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                                          </fieldset>
+                                        </div>
+                                      
+                                </div>
+                              </td>
+                            <!---->
+                        </tr>
+                      <!---->
+                  </tbody>
+                </table>
+              </div>
+              <div class="openTableTextBox__answerText answergray openTableTextBox__table-container  hide">
+                <table class="opentabletextbox-table openTableTextBox__table-inner" tabindex="0">
+                  <!--?lit$3206632518$-->
+                        <thead class="openTableTextBox__table-header">
+                          <tr tabindex="0">
+                            <!--?lit$3206632518$--><!----><th scope="col"><!--?lit$3206632518$-->بطاقة محول</th><!----><!----><th scope="col"><!--?lit$3206632518$-->نوع الفتحة</th><!---->
+                          </tr>
+                        </thead>
+                        <tbody>
+                            <!--?lit$3206632518$--><!---->
+                                <tr class="openTableTextBox__table-row ">
+                                  <!--?lit$3206632518$--><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->قد تختلف الإجابات: فيديو ، NIC ، مودم</div>
+                                        </div>
+                                      </td>
+                                    <!----><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->قد تختلف الإجابات: PCI أو PCIe أو CNR</div>
+                                        </div>
+                                      </td>
+                                    <!---->
+                                </tr>
+                              <!----><!---->
+                                <tr class="openTableTextBox__table-row ">
+                                  <!--?lit$3206632518$--><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!----><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!---->
+                                </tr>
+                              <!----><!---->
+                                <tr class="openTableTextBox__table-row ">
+                                  <!--?lit$3206632518$--><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!----><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!---->
+                                </tr>
+                              <!----><!---->
+                                <tr class="openTableTextBox__table-row ">
+                                  <!--?lit$3206632518$--><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!----><!---->
+                                      <td tabindex="0" class="openTableTextBox__table-row-data ">
+                                        <div class="openTableTextBox__textArea-container">
+                                          <div><!--?lit$3206632518$-->&nbsp;</div>
+                                        </div>
+                                      </td>
+                                    <!---->
+                                </tr>
+                              <!---->
+                      </tbody>
+                </table>
+              </div>
+              <div class="btn__container">
+                <button class="btn-text openTableTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>
+                <button class="btn-text openTableTextBox__showButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>
+              </div>
+              <div class="openTableTextBox__postText">
+                <!--?lit$3206632518$-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </opentabletextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b18" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b18" class="633ad13812b7ea0837bb22b18 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b18" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c238" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c238" class="component opentextbox 62bdd2967577ae00e364c238  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c238" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p><strong>الخطوة 5: إزالة وحدات الذاكرة.</strong></p><ol type="a"><li><p>حدد موقع وحدات الذاكرة على اللوحة الأم.</p></li></ol>ما نوع وحدات الذاكرة المثبتة على اللوحة الأم؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. بعض الأمثلة هي DDR3 و DDR4.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--><!--?-->
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b19" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b19" class="633ad13812b7ea0837bb22b19 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b19" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c239" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c239" class="component opentextbox 62bdd2967577ae00e364c239  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c239" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$-->كم عدد وحدات الذاكرة المثبتة على اللوحة الأم؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--> <div class="openTextBox__postText"> <!--?lit$3206632518$--><ol type="a" start="2"><li><p>قم بإزالة وحدات الذاكرة من اللوحة الأم. تأكد من تحرير أي ألسنة قفل قد تكون مثبتة لوحدة الذاكرة. أمسك وحدة الذاكرة من الحواف وارفعها برفق خارج الفتحة. ضع وحدات الذاكرة في كيس مضاد للكهرباء الساكنة.</p></li></ol> </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!----><!---->
+                                    <block-view modelid="633ad13812b7ea0837bb22b20" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="block" style="width: 5%;"><!---->
+                
+                <div data-socialgoodpulse-id="633ad13812b7ea0837bb22b20" class="633ad13812b7ea0837bb22b20 block background-color-white remove-padding-top remove-padding-bottom is-complete">
+                    <div class="block__inner">    
+                    <base-view type="block" modelid="633ad13812b7ea0837bb22b20" model="[object Object]" customclass="" lowercase_component="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="block__header-wrapper background-color-white remove-padding-top remove-padding-bottom ">
+        <div class="block__header ">
+              <div class="block__header-inner ">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                        <div class="component__container">                            
+                                <!--?lit$3206632518$--><!----><opentextbox-view modelid="62bdd2967577ae00e364c240" class="is-full" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme" sgpulse-type="component"><!---->
+        <div class="component">
+          <div class="component__inner openTextBox__inner">
+            <div data-socialgoodpulse-id="62bdd2967577ae00e364c240" class="component opentextbox 62bdd2967577ae00e364c240  is-undefined is-complete  ">
+              <div class="component__header-container">
+                <div data-socialgoodpulse-id="62bdd2967577ae00e364c240" class="opentabletextbox ">
+                  <base-view type="component" lowercase_component="openTextBox" model="[object Object]" customclass="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+      <div class="component__header-wrapper  ">
+        <div class="component__header openTextBox__header">
+              <div class="component__header-inner openTextBox__header-inner">
+                  
+                    <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+                  <!--?lit$3206632518$-->
+              </div>
+          </div>
+        </div>
+      
+    </base-view>
+                </div>
+              </div>
+                  <div class="component__widget openTextBox__widget question-container">
+                      <!--?lit$3206632518$--> <div class="openTextBox__preText"><!--?lit$3206632518$--><p><strong>الخطوة 6: إزالة كابلات البيانات.</strong></p><ol type="a"><li><p>قم بإزالة جميع كبلات البيانات من اللوحة الأم. تأكد من ملاحظة موقع توصيل أي كابل تقوم بفصله.</p></li></ol>ما أنواع الكابلات التي تم فصلها؟</div>                         
+      
+                      <div class="openTextBox__textArea-container">
+                          <fieldset class="openTextBox__fieldset" tabindex="0">
+                          <legend class="openTextBox__legend">
+                            <!--?lit$3206632518$--><!--?lit$3206632518$-->منطقة الإجابة<!--?-->
+                          </legend>
+                          <textarea class="openTextBox__textArea" rows="3" name="answerArea" placeholder="اكتب إجاباتك هنا." aria-label="اكتب إجاباتك هنا.">&lt;!----&gt;&lt;!----&gt;</textarea>
+                          </fieldset>
+                      </div>
+                      <div tabindex="0" class="openTextBox__answerText answergray  hide">
+                        <!--?lit$3206632518$-->
+                      <!--?lit$3206632518$-->قد تختلف الإجابات. بعض الأمثلة هي كبلات SATA.
+                    </div>
+
+                      <div class="btn__container">                        
+                        <button class="btn-text openTextBox__showButton show-answer show"><!--?lit$3206632518$-->اظهر الاجابة</button>     
+                        <button class="btn-text openTextBox__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء الإجابة</button>                    
+                      </div>
+                      <!--?lit$3206632518$--> <div class="openTextBox__postText"> <!--?lit$3206632518$--><ol type="a" start="2"><li><p>لقد أكملت هذا المختبر. يجب أن تحتوي علبة الكمبيوتر على اللوحة الأم ووحدة المعالجة المركزية وأي أجهزة تبريد. لا تقم بإزالة أي مكونات إضافية.</p></li></ol> </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        
+      </opentextbox-view><!---->
+                            </div>                     
+                    </div>
+                </div>
+            </block-view>
+                                <!---->
+                            </div>
+                        </div>
+                        <!--?lit$3206632518$-->
+                    </div>
+                </div>
+            </div>
+        <sgpluse-opentextboxcontroller-view modelid="" is-touch="false" fullscreen="true" device="large" browser="Microsoft Edge" os="windows" dir="rtl" location="page" theme="light" orientation="landscape" themetype="block-base-theme"><!---->
+            <div class="openTextBoxController__button-container">
+                <button tabindex="0" class="btn-text showhidebtn openTextBoxController__showButton show-answer show"><!--?lit$3206632518$-->إظهار كافة الإجابات</button>    
+                <button tabindex="0" class="btn-text showhidebtn openTextBoxController__hideButton hide-answer hide"><!--?lit$3206632518$-->إخفاء كافة الإجابات</button>    
+                <button class="btn-text resetbtn openTextBoxController__resetButton"><!--?lit$3206632518$-->مسح الردود الخاصة بي</button>         
+            </div>
+            <!--?lit$3206632518$--><hr>
+            <!--?lit$3206632518$-->
+                <div class="post-text" tabindex="0">
+                    <!--?lit$3206632518$-->© 2017 - 2023 Cisco and/or its affiliates. All rights reserved. Cisco Public
+                </div>
+                   
+        </sgpluse-opentextboxcontroller-view><script></script></body>
+<script>
+    window.addEventListener("load", function () {
+      console.log("loaded");
+      document.querySelectorAll(".answergray").forEach(function (ele) {
+        ele.classList.add("u-display-none");
+      });
+      document.querySelectorAll(".hide-answer").forEach(function (ele) {
+        ele.classList.add("u-display-none");
+      });
+      document.querySelectorAll(".show-answer").forEach(function (ele) {
+        ele.addEventListener("click", function (e) {
+          e.currentTarget.nextElementSibling.classList.remove("u-display-none");
+          e.currentTarget
+            .closest(".question-container")
+            .querySelectorAll(".answergray")
+            .forEach(function (ele) {
+              ele.classList.remove("u-display-none");
+            });
+          ele.classList.add("u-display-none");
+        });
+      });
+      document.querySelectorAll(".hide-answer").forEach(function (ele) {
+        ele.addEventListener("click", function (e) {
+          e.currentTarget.previousElementSibling.classList.remove("u-display-none");
+          e.currentTarget
+            .closest(".question-container")
+            .querySelectorAll(".answergray")
+            .forEach(function (ele) {
+              ele.classList.add("u-display-none");
+            });
+          ele.classList.add("u-display-none");
+        });
+      });
+      var event = new Event("click", {
+        bubbles: true,
+        cancelable: true,
+      });
+      document
+        .querySelectorAll(".openTextBoxController__showButton")
+        .forEach(function (ele) {
+          ele.addEventListener("click", function (e) {
+            e.currentTarget.nextElementSibling.classList.remove("u-display-none");
+            ele.classList.add("u-display-none");
+            document.querySelectorAll(".show-answer").forEach(function (ele) {
+              ele.dispatchEvent(event);
+            });
+          });
+        });
+
+      document
+        .querySelectorAll(".openTextBoxController__hideButton")
+        .forEach(function (ele) {
+          ele.addEventListener("click", function (e) {
+            e.currentTarget.previousElementSibling.classList.remove("u-display-none");
+            ele.classList.add("u-display-none");
+            document.querySelectorAll(".hide-answer").forEach(function (ele) {
+              ele.dispatchEvent(event);
+            });
+          });
+        });
+
+      document
+        .querySelectorAll(".openTextBoxController__resetButton")
+        .forEach(function (ele) {
+          ele.addEventListener("click", function (e) {
+            document.querySelectorAll("textArea").forEach(function (ele) {
+              ele.value = "";
+            });
+          });
+        });
+
+      document
+      .querySelectorAll('textarea')
+      .forEach(function (ele){
+        ele.defaultValue = ele.defaultValue.replace(/<!--.*?-->/g, '');
+      })
+        let checkButtonLabel = "check_button_label_placeHolder";
+        let hideButtonLabel = "hide_button_label_placeHolder";
+        document.querySelectorAll(".check__button").forEach(function (ele) {
+        let answerBox = document.querySelector(".check__solution")
+        if (!answerBox.classList.contains("check__hidden")) {
+          answerBox.classList.add("check__hidden");
+          ele.innerText = checkButtonLabel;
+        }
+          ele.addEventListener("click", function (e) {
+            if (answerBox.classList.contains("check__hidden")) {
+              answerBox.classList.remove("check__hidden")
+              ele.innerText = hideButtonLabel;
+            } else {
+              answerBox.classList.add("check__hidden")
+              ele.innerText = checkButtonLabel;
+            }
+          })
+        })
+    });
+  </script>
+  </html>
